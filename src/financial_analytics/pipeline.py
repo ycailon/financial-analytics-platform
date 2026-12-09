@@ -47,23 +47,14 @@ def build_from_payloads(
         if financial_frames
         else pd.DataFrame(
             columns=[
-                "company_key",
-                "fiscal_year",
-                "period_start",
-                "period_end",
-                "metric_key",
-                "value",
-                "form",
-                "filed_date",
-                "accession_number",
-                "source_concept",
+                "company_key", "fiscal_year", "period_start", "period_end", "metric_key",
+                "value", "form", "filed_date", "accession_number", "source_concept",
             ]
         )
     )
     macro = transform_bls_response(bls_payload, macro_series)
 
-    # Fail-level checks must complete before modifying the warehouse.
-    # Missing-year WARN status remains allowed by the existing business rules.
+    # Run fail-level checks before touching an existing warehouse.
     destination = Path(output_dir)
     destination.mkdir(parents=True, exist_ok=True)
     financial_report = financial_quality_report(
@@ -119,17 +110,8 @@ def run_demo(
     }
     bls_payload = make_demo_bls_payload(macro_series, start_year, end_year)
     return build_from_payloads(
-        sec_payloads,
-        bls_payload,
-        companies,
-        metrics,
-        macro_series,
-        start_year,
-        end_year,
-        warehouse_path,
-        schema_path,
-        marts_path,
-        output_dir,
+        sec_payloads, bls_payload, companies, metrics, macro_series,
+        start_year, end_year, warehouse_path, schema_path, marts_path, output_dir,
     )
 
 
@@ -165,23 +147,10 @@ def run_live_refresh(
         time.sleep(0.15)
 
     bls_payload = fetch_bls_series(
-        macro_series,
-        start_year,
-        end_year,
-        public_session,
-        raw_root / "bls",
+        macro_series, start_year, end_year, public_session, raw_root / "bls",
     )
 
     return build_from_payloads(
-        sec_payloads,
-        bls_payload,
-        companies,
-        metrics,
-        macro_series,
-        start_year,
-        end_year,
-        warehouse_path,
-        schema_path,
-        marts_path,
-        output_dir,
+        sec_payloads, bls_payload, companies, metrics, macro_series,
+        start_year, end_year, warehouse_path, schema_path, marts_path, output_dir,
     )

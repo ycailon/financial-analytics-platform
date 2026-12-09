@@ -35,8 +35,9 @@ def _candidate_records(
         concept_payload = facts.get(concept, {})
         records = concept_payload.get("units", {}).get(metric.unit, [])
         for record in records:
-            # SEC 'fy' may describe the filing containing a comparative period.
-            # Our annual year key uses the calendar year of the reported period end.
+            # SEC `fy` describes the filing context; comparative values in a later
+            # 10-K may legitimately refer to an earlier reporting period.
+            # This portfolio's annual key is the calendar year of period_end.
             if not isinstance(record.get("fy"), int):
                 continue
             if record.get("form") not in ANNUAL_FORMS:
@@ -103,15 +104,7 @@ def transform_company_facts(
             )
 
     columns = [
-        "company_key",
-        "fiscal_year",
-        "period_start",
-        "period_end",
-        "metric_key",
-        "value",
-        "form",
-        "filed_date",
-        "accession_number",
-        "source_concept",
+        "company_key", "fiscal_year", "period_start", "period_end", "metric_key",
+        "value", "form", "filed_date", "accession_number", "source_concept",
     ]
     return pd.DataFrame(rows, columns=columns)

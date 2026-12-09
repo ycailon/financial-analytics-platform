@@ -1,13 +1,18 @@
-.PHONY: install test lint demo
+.PHONY: install test lint demo verify-local
 
 install:
 	pip install -e ".[dev]"
 
 test:
-	pytest
+	python -m pytest -q
 
 lint:
-	ruff check src tests
+	python -m ruff check src tests scripts
 
 demo:
 	financial-analytics demo
+
+verify-local:
+	python -m pytest -q
+	python -m ruff check src tests scripts
+	python scripts/build_portfolio_preview.py --verify

@@ -1,20 +1,18 @@
-"""Financial-data engineering regressions for offline, synthetic fixtures."""
+"""Reliability and reporting regressions for offline financial analytics."""
 
-import sqlite3
 from pathlib import Path
+import sqlite3
 
 import pandas as pd
 import pytest
 
-from financial_analytics.config import (
-    Company, MacroSeries, MetricDefinition, load_companies,
-    load_macro_series, load_metrics,
-)
-from financial_analytics.demo import make_demo_bls_payload
+from financial_analytics.config import Company, MacroSeries, MetricDefinition
+from financial_analytics.demo import make_demo_bls_payload, make_demo_sec_payload
 from financial_analytics.pipeline import build_from_payloads, run_demo
 from financial_analytics.quality import financial_quality_report, macro_quality_report
 from financial_analytics.transform.bls import transform_bls_response
 from financial_analytics.transform.sec import transform_company_facts
+from financial_analytics.config import load_companies, load_macro_series, load_metrics
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPANY = Company(1, "0000000001", "EXAMPLE", "Synthetic", "Demo")
@@ -25,8 +23,7 @@ BLS = MacroSeries(1, "CUUR0000SA0", "cpi_u", "CPI", "Index", "Monthly")
 def _record(year=2024, **overrides):
     record = {
         "start": f"{year}-01-01", "end": f"{year}-12-31",
-        "fy": year, "fp": "FY", "form": "10-K",
-        "filed": f"{year + 1}-02-15",
+        "fy": year, "fp": "FY", "form": "10-K", "filed": f"{year + 1}-02-15",
         "accn": f"filing-{year}", "val": 100.0,
     }
     record.update(overrides)
@@ -40,12 +37,12 @@ def _payload(records):
 def _run_small(payload, bls_payload, output, warehouse):
     return build_from_payloads(
         {COMPANY.ticker: payload}, bls_payload, [COMPANY], [REVENUE], [BLS],
-        2024, 2024, warehouse, ROOT / "sql/schema.sql",
-        ROOT / "sql/marts.sql", output,
+        2024, 2024, warehouse, ROOT / "sql/schema.sql", ROOT / "sql/marts.sql", output,
     )
 
 
 def test_sec_comparative_filing_uses_reported_period_year():
+    # SEC's 'fy' can identify the filing carrying a comparative period.
     earlier = _record(val=100.0, filed="2025-02-01", accn="original")
     comparative = _record(
         fy=2025, val=110.0, filed="2026-02-01", accn="later-filing"
@@ -104,10 +101,10 @@ def test_macro_quality_flags_infinity():
 
 
 def test_bad_financial_data_fails_before_creating_warehouse(tmp_path: Path):
+    invalid = _record(val=float("nan"))
     with pytest.raises(ValueError, match="Data quality validation failed"):
         _run_small(
-            _payload([_record(val=float("nan"))]),
-            make_demo_bls_payload([BLS], 2024, 2024),
+            _payload([invalid]), make_demo_bls_payload([BLS], 2024, 2024),
             tmp_path / "output", tmp_path / "warehouse.db",
         )
     assert not (tmp_path / "warehouse.db").exists()
@@ -121,17 +118,13 @@ def test_bad_macro_data_fails_before_overwriting_existing_warehouse(tmp_path: Pa
     valid = make_demo_bls_payload([BLS], 2024, 2024)
     _run_small(_payload([_record()]), valid, output, db_path)
     with sqlite3.connect(db_path) as connection:
-        previous = connection.execute(
-            "SELECT COUNT(*) FROM fact_financial_metric"
-        ).fetchone()[0]
+        previous = connection.execute("SELECT COUNT(*) FROM fact_financial_metric").fetchone()[0]
     invalid = make_demo_bls_payload([BLS], 2024, 2024)
     invalid["Results"]["series"][0]["data"][0]["value"] = "inf"
     with pytest.raises(ValueError, match="Data quality validation failed"):
         _run_small(_payload([_record()]), invalid, output, db_path)
     with sqlite3.connect(db_path) as connection:
-        assert connection.execute(
-            "SELECT COUNT(*) FROM fact_financial_metric"
-        ).fetchone()[0] == previous
+        assert connection.execute("SELECT COUNT(*) FROM fact_financial_metric").fetchone()[0] == previous
 
 
 def test_demo_rerun_preserves_row_counts_and_mart_measures(tmp_path: Path):
@@ -145,21 +138,13 @@ def test_demo_rerun_preserves_row_counts_and_mart_measures(tmp_path: Path):
         schema_path=ROOT / "sql/schema.sql", marts_path=ROOT / "sql/marts.sql",
         output_dir=tmp_path / "output",
     )
-    assert run_demo(**kw) == run_demo(**kw)
+    first = run_demo(**kw)
+    second = run_demo(**kw)
+    assert first == second
     with sqlite3.connect(kw["warehouse_path"]) as connection:
-        assert connection.execute(
-            "SELECT COUNT(*) FROM fact_financial_metric"
-        ).fetchone()[0] == 240
-        assert connection.execute(
-            "SELECT COUNT(*) FROM fact_macro_indicator"
-        ).fetchone()[0] == 120
-        growth = connection.execute(
-            "SELECT revenue_growth_yoy FROM mart_company_yearly "
-            "WHERE ticker='AAPL' AND fiscal_year=2021"
-        ).fetchone()[0]
-        margin = connection.execute(
-            "SELECT profit_margin FROM mart_company_yearly "
-            "WHERE ticker='AAPL' AND fiscal_year=2025"
-        ).fetchone()[0]
-    assert growth is None
-    assert margin == pytest.approx(0.144)
+        assert connection.execute("SELECT COUNT(*) FROM fact_financial_metric").fetchone()[0] == 240
+        assert connection.execute("SELECT COUNT(*) FROM fact_macro_indicator").fetchone()[0] == 120
+        rows = connection.execute("SELECT revenue_growth_yoy FROM mart_company_yearly WHERE ticker = 'AAPL' AND fiscal_year = 2021").fetchone()
+        assert rows[0] is None
+        profitability = connection.execute("SELECT profit_margin FROM mart_company_yearly WHERE ticker = 'AAPL' AND fiscal_year = 2025").fetchone()[0]
+        assert profitability == pytest.approx(0.144)
