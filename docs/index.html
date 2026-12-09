@@ -74,7 +74,12 @@
     <div class="project-heading"><h3>Client Data Migration Engine</h3><span class="project-type">Data pipeline</span></div>
     <p class="project-intro">Convert inconsistent customer spreadsheets into a canonical, reviewable data set—without losing track of bad rows.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Python</li><li>CSV / Excel</li><li>Pydantic</li><li>PostgreSQL</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Controlled 4-row fixture: 2 valid, 1 rejected, 1 duplicate.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/client-data-migration-engine/blob/main/examples/demo_summary.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for Client Data Migration Engine">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Controlled 4-row fixture: 2 valid, 1 rejected, 1 duplicate.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/client-data-migration-engine/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for Client Data Migration Engine">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Client exports arrive with different column names, formats, invalid fields and repeat entries.</dd><dt>The approach</dt><dd>Use configurable mappings, normalization, validation and duplicate checks. Export accepted, rejected and duplicate records separately.</dd><dt>Scope & limitations</dt><dd>Four-row published example is synthetic; no real customer data or commissioned deployment.</dd></dl>
     </details>
@@ -83,7 +88,7 @@
 </article>
 <article class="project-card" id="financial-analytics-platform" data-type="analytics" data-search="financial analytics platform an ingestion-to-reporting pipeline that keeps financial metric definitions and source lineage visible. financial data analytics &amp; bi python sql sec / bls power bi-ready">
   <div class="project-image">
-    <img src="./assets/revenue-trend-synthetic.svg" alt="Synthetic portfolio illustration for Financial Analytics Platform" loading="lazy" decoding="async" width="960" height="540">
+    <img src="https://raw.githubusercontent.com/ycailon/financial-analytics-platform/main/docs/assets/revenue-trend-synthetic.svg" alt="Synthetic portfolio illustration for Financial Analytics Platform" loading="lazy" decoding="async" width="960" height="540">
     <span class="image-caption">SYNTHETIC DEMONSTRATION</span>
   </div>
   <div class="project-content">
@@ -91,7 +96,12 @@
     <div class="project-heading"><h3>Financial Analytics Platform</h3><span class="project-type">Analytics &amp; BI</span></div>
     <p class="project-intro">An ingestion-to-reporting pipeline that keeps financial metric definitions and source lineage visible.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Python</li><li>SQL</li><li>SEC / BLS</li><li>Power BI-ready</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Reproducible offline financial charts and quality checks with documented source mappings.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/financial-analytics-platform/blob/main/examples/demo_pipeline_summary.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for Financial Analytics Platform">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Reproducible offline financial charts and quality checks with documented source mappings.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/financial-analytics-platform/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for Financial Analytics Platform">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Financial facts from different sources and reporting periods can look comparable without being comparable.</dd><dt>The approach</dt><dd>Normalize selected financial concepts, retain source context, validate facts and prepare SQL reporting marts.</dd><dt>Scope & limitations</dt><dd>Published figures are synthetic; Power BI assets are a design pack, not a validated deployed dashboard.</dd></dl>
     </details>
@@ -108,7 +118,12 @@
     <div class="project-heading"><h3>NYC Taxi Data Pipeline</h3><span class="project-type">Data pipeline</span></div>
     <p class="project-intro">Turn recurring trip batches into stable, quality-checked marts that can be rebuilt safely.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Python</li><li>Parquet</li><li>SQLite</li><li>SQL</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Offline 500-row fixture: 497 accepted and 3 rejected; no TLC download for the demo.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/nyc-taxi-data-pipeline/blob/main/examples/portfolio_summary.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for NYC Taxi Data Pipeline">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Offline 500-row fixture: 497 accepted and 3 rejected; no TLC download for the demo.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/nyc-taxi-data-pipeline/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for NYC Taxi Data Pipeline">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Monthly datasets change shape and contain invalid or repeated records that can skew operational reporting.</dd><dt>The approach</dt><dd>Normalize partitions, classify rejects, manage loads with a manifest, and build repeatable analytic views.</dd><dt>Scope & limitations</dt><dd>Visuals use fictional trips and do not represent actual NYC taxi activity.</dd></dl>
     </details>
@@ -125,7 +140,12 @@
     <div class="project-heading"><h3>Business Workflow Automation</h3><span class="project-type">Workflow automation</span></div>
     <p class="project-intro">A controlled Google Sheets request workflow with routing, SLAs, audit events and exception views.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Google Sheets</li><li>Apps Script</li><li>JavaScript</li><li>SLA</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Offline simulator runs the business rules against six fictional requests.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/business-workflow-automation/blob/main/examples/demo_workflow_summary.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for Business Workflow Automation">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Offline simulator runs the business rules against six fictional requests.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/business-workflow-automation/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for Business Workflow Automation">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Spreadsheet-based request queues need reliable ownership, status controls and visible overdue work.</dd><dt>The approach</dt><dd>Separate reusable decision logic from Sheet operations, track state transitions, and throttle notifications.</dd><dt>Scope & limitations</dt><dd>Images come from local simulations, not a live Google Workspace installation or customer engagement.</dd></dl>
     </details>
@@ -142,7 +162,12 @@
     <div class="project-heading"><h3>E-commerce Event Reconciliation</h3><span class="project-type">Data pipeline</span></div>
     <p class="project-intro">Make event ingestion auditable by validating signatures, preventing duplicate counts and surfacing mismatches.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>HMAC SHA-256</li><li>SQL</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Executable fictional signed-event demo with ingestion and reconciliation reports.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/ecommerce-event-reconciliation/blob/main/examples/demo_reconciliation_report.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for E-commerce Event Reconciliation">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Executable fictional signed-event demo with ingestion and reconciliation reports.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/ecommerce-event-reconciliation/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for E-commerce Event Reconciliation">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Order, checkout and analytics events can be retried, missing or inconsistent across systems.</dd><dt>The approach</dt><dd>Validate signed payloads, apply idempotency and consent rules, then produce exception reports.</dd><dt>Scope & limitations</dt><dd>Provider-neutral offline prototype; not a production Shopify integration or validated cloud deployment.</dd></dl>
     </details>
@@ -159,7 +184,12 @@
     <div class="project-heading"><h3>Multi-Source Auction Data Pipeline</h3><span class="project-type">Data pipeline</span></div>
     <p class="project-intro">Unify mismatched CSV, JSON and HTML feeds while retaining provenance, rejects and conflict evidence.</p>
     <ul class="stack-list" aria-label="Technologies"><li>Python</li><li>CSV / JSON / HTML</li><li>SQLite</li><li>Provenance</li></ul>
-    <div class="proof"><span class="proof-icon" aria-hidden="true">↗</span><p><strong>Reproducible evidence</strong>Fictional 7-source-row fixture: 5 canonical properties, 1 reject and 1 recorded conflict.</p></div>
+    <div class="proof">
+      <a class="proof-primary" href="https://github.com/ycailon/public-auction-data-pipeline/blob/main/examples/portfolio_summary.json" target="_blank" rel="noopener noreferrer" aria-label="View reproducible evidence for Multi-Source Auction Data Pipeline">
+        <span class="proof-icon" aria-hidden="true">↗</span><span class="proof-text"><strong>Reproducible evidence</strong><span class="proof-summary">Fictional 7-source-row fixture: 5 canonical properties, 1 reject and 1 recorded conflict.</span><span class="proof-action">View evidence <span aria-hidden="true">↗</span></span></span>
+      </a>
+      <a class="proof-reproduce" href="https://github.com/ycailon/public-auction-data-pipeline/blob/main/docs/local-testing.md" target="_blank" rel="noopener noreferrer" aria-label="Read local reproduction instructions for Multi-Source Auction Data Pipeline">Reproduce locally <span aria-hidden="true">↗</span></a>
+    </div>
     <details class="project-details"><summary>Technical breakdown <span aria-hidden="true">+</span></summary>
       <dl><dt>The challenge</dt><dd>Multiple source feeds express prices, dates and identifiers differently and sometimes contradict each other.</dd><dt>The approach</dt><dd>Normalize declared locale formats, select canonical records by UTC observation time and log disagreements.</dd><dt>Scope & limitations</dt><dd>Fixtures are entirely fictional; there is no live scraping, legal registry verification or auction intelligence.</dd></dl>
     </details>
