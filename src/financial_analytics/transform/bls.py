@@ -31,6 +31,10 @@ def transform_bls_response(
             except (TypeError, ValueError):
                 continue
 
+            # Exclude invalid calendar months (and BLS M13 annual averages).
+            if not 1 <= month <= 12:
+                continue
+
             rows.append(
                 {
                     "series_key": definition.series_key,

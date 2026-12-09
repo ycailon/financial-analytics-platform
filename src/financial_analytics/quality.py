@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from financial_analytics.config import Company, MetricDefinition
@@ -29,12 +30,15 @@ def financial_quality_report(
         }
     )
 
-    invalid_values = int(frame["value"].isna().sum()) if not frame.empty else 0
+    invalid_values = (
+        int((~np.isfinite(pd.to_numeric(frame["value"], errors="coerce"))).sum())
+        if not frame.empty else 0
+    )
     checks.append(
         {
             "check": "financial_values_not_null",
             "status": "PASS" if invalid_values == 0 else "FAIL",
-            "detail": f"null values: {invalid_values}",
+            "detail": f"non-finite / invalid values: {invalid_values}",
         }
     )
 
@@ -67,7 +71,10 @@ def macro_quality_report(frame: pd.DataFrame) -> pd.DataFrame:
         if not frame.empty
         else 0
     )
-    invalid_values = int(frame["value"].isna().sum()) if not frame.empty else 0
+    invalid_values = (
+        int((~np.isfinite(pd.to_numeric(frame["value"], errors="coerce"))).sum())
+        if not frame.empty else 0
+    )
 
     return pd.DataFrame(
         [
@@ -79,7 +86,7 @@ def macro_quality_report(frame: pd.DataFrame) -> pd.DataFrame:
             {
                 "check": "macro_values_not_null",
                 "status": "PASS" if invalid_values == 0 else "FAIL",
-                "detail": f"null values: {invalid_values}",
+                "detail": f"non-finite / invalid values: {invalid_values}",
             },
         ]
     )

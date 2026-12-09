@@ -62,6 +62,22 @@ def build_from_payloads(
     )
     macro = transform_bls_response(bls_payload, macro_series)
 
+    # Fail-level checks must complete before modifying the warehouse.
+    # Missing-year WARN status remains allowed by the existing business rules.
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    financial_report = financial_quality_report(
+        financial, companies, metrics, start_year, end_year
+    )
+    macro_report = macro_quality_report(macro)
+    financial_report.to_csv(destination / "financial_quality_report.csv", index=False)
+    macro_report.to_csv(destination / "macro_quality_report.csv", index=False)
+    if "FAIL" in set(financial_report["status"]) | set(macro_report["status"]):
+        raise ValueError(
+            "Data quality validation failed; see financial_quality_report.csv "
+            "and macro_quality_report.csv. Warehouse not changed."
+        )
+
     connection = connect(warehouse_path)
     try:
         execute_sql_file(connection, schema_path)
@@ -70,14 +86,7 @@ def build_from_payloads(
         replace_fact_table(connection, "fact_macro_indicator", macro)
         execute_sql_file(connection, marts_path)
 
-        destination = Path(output_dir)
-        destination.mkdir(parents=True, exist_ok=True)
         export_powerbi(connection, destination / "powerbi")
-
-        financial_quality_report(
-            financial, companies, metrics, start_year, end_year
-        ).to_csv(destination / "financial_quality_report.csv", index=False)
-        macro_quality_report(macro).to_csv(destination / "macro_quality_report.csv", index=False)
     finally:
         connection.close()
 
