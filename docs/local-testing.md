@@ -1,6 +1,6 @@
-# Local verification (no GitHub Actions and no payment method)
+# Local verification
 
-Run these commands from the repository root. No cloud subscription is needed.
+Run these commands from the repository root.
 
 ## Windows PowerShell
 
