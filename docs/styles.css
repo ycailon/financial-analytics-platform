@@ -4,3 +4,17 @@
 @media(max-width:800px){.site-header{height:auto;min-height:76px;flex-wrap:wrap;padding:19px 22px}.brand{min-width:0}.site-nav{order:3;flex:1 0 100%;justify-content:space-around;padding-top:13px;border-top:1px solid var(--edge)}.header-contact{font-size:11px;padding:8px 11px}.hero{padding:75px 22px 0}.hero-grid{grid-template-columns:1fr}.hero h1{max-width:650px}.hero-panel{min-height:0;max-width:590px;margin-top:20px;box-shadow:12px 12px 0 #09131b}.hero-stats{margin-top:78px;grid-template-columns:repeat(3,1fr)}.hero-stats>div:nth-child(3){margin-right:0;border-right:0}.stat-note{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:17px!important}.section{padding:85px 22px 0}.project-grid{grid-template-columns:1fr}.project-image{height:260px}.section-header{display:block}.section-counter{display:block;margin-top:20px}.principle-grid{grid-template-columns:1fr}.principle{min-height:0;border-right:0;border-bottom:1px solid var(--edge)}.principle:last-child{border-bottom:0}.about-section{margin-top:80px;grid-template-columns:1fr;gap:25px;padding:55px 22px}.site-footer{padding:30px 22px;flex-wrap:wrap}}
 @media(max-width:480px){.site-header{gap:14px}.brand-label{font-size:9px}.brand-label small{font-size:8px}.header-contact{padding:8px;gap:5px}.hero h1{font-size:clamp(3rem,12.2vw,4.6rem)}.hero-lead{font-size:15px}.eyebrow{font-size:9px}.hero-actions{flex-direction:column;align-items:stretch}.button-primary,.button-outline{justify-content:space-between}.hero-panel{margin-right:10px}.flow-visual{padding:15px}.flow-row{padding:9px}.panel-top,.panel-bottom{padding:14px;font-size:8px}.hero-stats>div{padding:25px 10px 20px 0;margin-right:9px}.stat-number{font-size:34px}.stat-label{font-size:10px}.filter-button{padding:8px;font-size:11px}.filter-button span{font-size:9px}.project-image{height:195px}.project-content{padding:19px}.project-links{gap:16px}.section-header h2{font-size:2.6rem}.site-footer{font-size:10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Evidence links: each card has a primary clickable result and a distinct reproduce action. */
+.proof{display:flex;flex-direction:column;gap:0;padding:0;border-left:2px solid var(--accent)}
+.proof-primary{display:flex;gap:11px;align-items:flex-start;padding:13px 15px;color:#cbd7cd;transition:background .2s}
+.proof-primary:hover,.proof-primary:focus-visible{background:#30493b}
+.proof-icon{flex:0 0 auto}
+.proof-text{display:flex;flex-direction:column;gap:3px;min-width:0}
+.proof-text strong{color:#e0f4d1;font-size:10px;text-transform:uppercase;letter-spacing:.07em}
+.proof-summary{font-size:11px;line-height:1.65;color:#cbd7cd}
+.proof-action{color:var(--accent);font-size:11px;font-weight:750;margin-top:7px}
+.proof-primary:hover .proof-action{text-decoration:underline;text-underline-offset:3px}
+.proof-reproduce{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #426050;padding:11px 15px 12px 46px;color:#d0e4d5;font-size:11px;font-weight:650;transition:background .2s}
+.proof-reproduce:hover,.proof-reproduce:focus-visible{background:#30493b;color:var(--accent)}
+.proof a:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}

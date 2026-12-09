@@ -1,44 +1,49 @@
-# Unified portfolio website
+# Unified portfolio website — development and publishing
 
-This repository temporarily hosts the **consolidated public portfolio landing page** in `docs/index.html`. It does not replace any project implementation or its existing documentation. The page links to six separately maintained public repositories and their own case studies.
+This public portfolio currently lives in `docs/` within `ycailon/financial-analytics-platform`, as an interim host only. A dedicated public `ycailon.github.io` repository is the recommended permanent home. Each of the six engineering projects remains independently maintained.
 
-## Local preview
+## Preview locally
 
-No Node packages, network API keys, backend or build tool are required.
+No package manager, build system, cloud token or paid service is required:
 
 ```bash
 python -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000/`. External SVG previews are served from each **public** source repository and require internet; the financial analytics preview is local. Filtering and search operate entirely in the browser.
+Open `http://localhost:8000/`. Visual previews use public SVGs from the source project repositories and require an internet connection, but the pages, search and filtering do not.
 
-## Publish with GitHub Pages
+## Evidence links
 
-1. Merge the portfolio site change into `main`.
-2. Open **Settings → Pages** in `ycailon/financial-analytics-platform`.
-3. Set **Source** to **Deploy from a branch**.
-4. Select branch **main**, folder **/docs**, then **Save**.
+For each project, the green **Reproducible evidence** panel links to an actual committed JSON demo summary/report. The separate **Reproduce locally** link opens that project's `docs/local-testing.md`. All files were checked for existence on their public repositories before linking them.
 
-Expected project-site URL after GitHub completes publication:
+These reports contain synthetic/fictional examples only; they are not client results, production performance claims, or externally verified audits.
+
+## Publishing from this temporary repository
+
+After merging the change, open `https://github.com/ycailon/financial-analytics-platform/settings/pages` and select **Deploy from a branch**, **main**, **/docs**, then **Save**. The project site URL, if GitHub Pages is enabled and publishing succeeds, is:
 
 ```text
 https://ycailon.github.io/financial-analytics-platform/
 ```
 
-GitHub Pages configuration is an account/repository setting: putting files in GitHub does **not** automatically enable the public site. No custom GitHub Actions workflows, paid packages or deployment tokens are added.
+Pages administration must be configured in GitHub; committing the files alone does not activate public hosting.
+
+## Recommended permanent move to a standalone portfolio repository
+
+1. On your personal GitHub account `ycailon`, create a new **public** repository named exactly `ycailon.github.io`.
+2. Copy these **five static site files** to the repository root: `docs/index.html`, `docs/styles.css`, `docs/app.js`, `docs/favicon.svg`, `docs/.nojekyll`.
+3. Configure its **Settings → Pages** source as **Deploy from a branch**, branch **main**, folder **/(root)**.
+4. When publishing completes, verify `https://ycailon.github.io/`, all six case-study links, evidence links, the filters, and image previews on mobile and desktop.
+5. Update any Facebook, professional-profile or résumé links to the new address. Keep the old site during the transition, then optionally replace its homepage with a redirect once the new site is verified.
+
+The financial analytics preview now uses an explicit public asset URL rather than a local `./assets/` path, so no charts have to be copied during migration. No proprietary data, paid CI setup or custom workflow is necessary.
+
+**Note:** Creation of the new repository and activation of GitHub Pages are account-level operations. This repository's website files cannot create that separate repository by themselves.
 
 ## Maintenance
 
-Each project card has a direct GitHub source link and a `docs/case-study.md` link. Repository independence is preserved.
+Project cards live in `index.html`, with stable project IDs, evidence URLs, tech stacks and category tags. When adding projects, update category counts and visible index totals. Assets are loaded from their original public repositories so project implementations remain independent.
 
-To update descriptions, asset URLs or add a repository, modify the project definition used to generate the markup in `docs/index.html` (each article has a stable project ID), keep counts and category tabs in sync, and verify public links and evidence disclosures. Do not imply synthetic outcomes are production results.
+## Scope
 
-## Later move to a dedicated portfolio repository
-
-A cleaner permanent home would be a separate **public** `ycailon.github.io` repository, published from the root, so the site URL becomes `https://ycailon.github.io/`. Copy `docs/index.html`, `docs/styles.css`, `docs/app.js`, `docs/favicon.svg`, and `docs/.nojekyll` to that repo's root. The financial analytics hero chart currently references `./assets/revenue-trend-synthetic.svg`; either copy this SVG or change it to its public raw GitHub URL first.
-
-This move requires creating/configuring the separate repository and is **not** performed here.
-
-## Scope and trust
-
-All six linked repositories are public. Their published case studies and charts describe independent synthetic portfolio demonstrations, not real clients or cloud production deployments. No data processing code was changed for this website.
+This site is an independently developed demonstration. Figures, charts and inputs are synthetic/fictional, and no commissioned client engagements or production deployments are implied. No data-pipeline or reporting logic changes are part of this website feature.
