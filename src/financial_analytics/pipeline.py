@@ -47,20 +47,27 @@ def build_from_payloads(
         if financial_frames
         else pd.DataFrame(
             columns=[
-                "company_key",
-                "fiscal_year",
-                "period_start",
-                "period_end",
-                "metric_key",
-                "value",
-                "form",
-                "filed_date",
-                "accession_number",
-                "source_concept",
+                "company_key", "fiscal_year", "period_start", "period_end", "metric_key",
+                "value", "form", "filed_date", "accession_number", "source_concept",
             ]
         )
     )
     macro = transform_bls_response(bls_payload, macro_series)
+
+    # Run fail-level checks before touching an existing warehouse.
+    destination = Path(output_dir)
+    destination.mkdir(parents=True, exist_ok=True)
+    financial_report = financial_quality_report(
+        financial, companies, metrics, start_year, end_year
+    )
+    macro_report = macro_quality_report(macro)
+    financial_report.to_csv(destination / "financial_quality_report.csv", index=False)
+    macro_report.to_csv(destination / "macro_quality_report.csv", index=False)
+    if "FAIL" in set(financial_report["status"]) | set(macro_report["status"]):
+        raise ValueError(
+            "Data quality validation failed; see financial_quality_report.csv "
+            "and macro_quality_report.csv. Warehouse not changed."
+        )
 
     connection = connect(warehouse_path)
     try:
@@ -70,14 +77,7 @@ def build_from_payloads(
         replace_fact_table(connection, "fact_macro_indicator", macro)
         execute_sql_file(connection, marts_path)
 
-        destination = Path(output_dir)
-        destination.mkdir(parents=True, exist_ok=True)
         export_powerbi(connection, destination / "powerbi")
-
-        financial_quality_report(
-            financial, companies, metrics, start_year, end_year
-        ).to_csv(destination / "financial_quality_report.csv", index=False)
-        macro_quality_report(macro).to_csv(destination / "macro_quality_report.csv", index=False)
     finally:
         connection.close()
 
@@ -110,17 +110,8 @@ def run_demo(
     }
     bls_payload = make_demo_bls_payload(macro_series, start_year, end_year)
     return build_from_payloads(
-        sec_payloads,
-        bls_payload,
-        companies,
-        metrics,
-        macro_series,
-        start_year,
-        end_year,
-        warehouse_path,
-        schema_path,
-        marts_path,
-        output_dir,
+        sec_payloads, bls_payload, companies, metrics, macro_series,
+        start_year, end_year, warehouse_path, schema_path, marts_path, output_dir,
     )
 
 
@@ -156,23 +147,10 @@ def run_live_refresh(
         time.sleep(0.15)
 
     bls_payload = fetch_bls_series(
-        macro_series,
-        start_year,
-        end_year,
-        public_session,
-        raw_root / "bls",
+        macro_series, start_year, end_year, public_session, raw_root / "bls",
     )
 
     return build_from_payloads(
-        sec_payloads,
-        bls_payload,
-        companies,
-        metrics,
-        macro_series,
-        start_year,
-        end_year,
-        warehouse_path,
-        schema_path,
-        marts_path,
-        output_dir,
+        sec_payloads, bls_payload, companies, metrics, macro_series,
+        start_year, end_year, warehouse_path, schema_path, marts_path, output_dir,
     )

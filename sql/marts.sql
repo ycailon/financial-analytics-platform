@@ -33,11 +33,13 @@ WITH base AS (
 SELECT
     *,
     CASE
-        WHEN LAG(revenue) OVER (PARTITION BY company_key ORDER BY fiscal_year) <> 0
+        WHEN LAG(fiscal_year) OVER (PARTITION BY company_key ORDER BY fiscal_year) = fiscal_year - 1
+        AND LAG(revenue) OVER (PARTITION BY company_key ORDER BY fiscal_year) <> 0
         THEN revenue / LAG(revenue) OVER (PARTITION BY company_key ORDER BY fiscal_year) - 1
     END AS revenue_growth_yoy,
     CASE
-        WHEN LAG(net_income) OVER (PARTITION BY company_key ORDER BY fiscal_year) <> 0
+        WHEN LAG(fiscal_year) OVER (PARTITION BY company_key ORDER BY fiscal_year) = fiscal_year - 1
+        AND LAG(net_income) OVER (PARTITION BY company_key ORDER BY fiscal_year) <> 0
         THEN net_income / LAG(net_income) OVER (PARTITION BY company_key ORDER BY fiscal_year) - 1
     END AS net_income_growth_yoy
 FROM calculated;

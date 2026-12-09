@@ -23,3 +23,11 @@ This is a portfolio project, so I wanted one command to work without asking some
 ## Do not imply macro data caused company performance
 
 The economic-context mart lines company fiscal years up with calendar-year CPI and unemployment averages. It is for context and comparison, not causal inference.
+
+## Detect malformed data before warehouse replacement
+
+Duplicate keys and non-finite amounts are now reported before replacing existing SQLite fact data. Structural `FAIL` outcomes stop the pipeline with a visible error; missing-year `WARN` outcomes are reported but do not stop it. This is a portfolio safety improvement, not a guarantee of transactional rollback after all downstream operations.
+
+## Avoid false annual growth after gaps
+
+A year-over-year value is generated only when the prior existing record belongs to the **immediately preceding year**. Missing years result in a null YoY value, not a multi-year growth comparison mislabeled as one year.

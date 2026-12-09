@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic annual revenue trend</title>
+<desc id="desc">Two sample series constructed from synthetic records. USD billions, 2021–2025.</desc>
+<rect width="940" height="420" rx="24" fill="#101b2a"/>
+<text x="38" y="48" font-size="25" font-family="Arial,sans-serif" fill="#f3f7fa" font-weight="700">Synthetic annual revenue trend</text>
+<text x="38" y="78" font-size="14" font-family="Arial,sans-serif" fill="#ffdc97">SYNTHETIC DATA · NOT ACTUAL COMPANY RESULTS</text>
+<line x1="110" y1="321.0" x2="870" y2="321.0" stroke="#344657"/>
+<text x="94.0" y="326.0" font-size="12" font-family="Arial,sans-serif" text-anchor="end" fill="#d2dee9">$100B</text>
+<line x1="110" y1="272.5" x2="870" y2="272.5" stroke="#344657"/>
+<text x="94.0" y="277.5" font-size="12" font-family="Arial,sans-serif" text-anchor="end" fill="#d2dee9">$120B</text>
+<line x1="110" y1="224.0" x2="870" y2="224.0" stroke="#344657"/>
+<text x="94.0" y="229.0" font-size="12" font-family="Arial,sans-serif" text-anchor="end" fill="#d2dee9">$140B</text>
+<line x1="110" y1="175.5" x2="870" y2="175.5" stroke="#344657"/>
+<text x="94.0" y="180.5" font-size="12" font-family="Arial,sans-serif" text-anchor="end" fill="#d2dee9">$160B</text>
+<line x1="110" y1="127.0" x2="870" y2="127.0" stroke="#344657"/>
+<text x="94.0" y="132.0" font-size="12" font-family="Arial,sans-serif" text-anchor="end" fill="#d2dee9">$180B</text>
+<text x="120.0" y="349.0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" fill="#d2dee9">2021</text>
+<text x="300.0" y="349.0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" fill="#d2dee9">2022</text>
+<text x="480.0" y="349.0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" fill="#d2dee9">2023</text>
+<text x="660.0" y="349.0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" fill="#d2dee9">2024</text>
+<text x="840.0" y="349.0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle" fill="#d2dee9">2025</text>
+<polyline points="120.0,282.2 300.0,259.7 480.0,237.2 660.0,214.7 840.0,192.2" fill="none" stroke="#70d8d3" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="120.0" cy="282.2" r="5" fill="#70d8d3"/>
+<circle cx="300.0" cy="259.7" r="5" fill="#70d8d3"/>
+<circle cx="480.0" cy="237.2" r="5" fill="#70d8d3"/>
+<circle cx="660.0" cy="214.7" r="5" fill="#70d8d3"/>
+<circle cx="840.0" cy="192.2" r="5" fill="#70d8d3"/>
+<circle cx="515" cy="105" r="5" fill="#70d8d3"/>
+<text x="527.0" y="110.0" font-size="13" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">Sample company A</text>
+<polyline points="120.0,243.4 300.0,217.8 480.0,192.2 660.0,166.6 840.0,141.0" fill="none" stroke="#ffd28e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="120.0" cy="243.4" r="5" fill="#ffd28e"/>
+<circle cx="300.0" cy="217.8" r="5" fill="#ffd28e"/>
+<circle cx="480.0" cy="192.2" r="5" fill="#ffd28e"/>
+<circle cx="660.0" cy="166.6" r="5" fill="#ffd28e"/>
+<circle cx="840.0" cy="141.0" r="5" fill="#ffd28e"/>
+<circle cx="700" cy="105" r="5" fill="#ffd28e"/>
+<text x="712.0" y="110.0" font-size="13" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">Sample company B</text>
+<text x="38" y="391" font-size="13" font-family="Arial,sans-serif" fill="#9fb2c3">Generated from the reproducible Python + SQL offline demo</text>
+</svg>

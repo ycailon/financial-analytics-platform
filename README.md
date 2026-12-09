@@ -1,5 +1,15 @@
 # Financial Analytics Platform
 
+**Python · SQL · financial reporting · SEC/BLS APIs · data quality · Power BI-ready exports**
+
+An independent financial-data engineering demonstration showing how separate source APIs become documented, quality-checked SQL facts and analytical marts for reporting. It is intended as **proof of engineering capability**, not financial advice, real-company performance analysis or a commissioned client project.
+
+**Portfolio walkthrough:** [Case study](docs/case-study.md) · [Revenue trend](docs/assets/revenue-trend-synthetic.svg) · [Profitability comparison](docs/assets/profitability-comparison-synthetic.svg) · [Data quality](docs/assets/data-quality-synthetic.svg) · [Local verification](docs/local-testing.md)
+
+![Line chart derived from the synthetic offline financial analytics pipeline](docs/assets/revenue-trend-synthetic.svg)
+
+> **Critical data disclosure:** All chart figures and example financial amounts are **synthetic**. Company ticker identifiers only demonstrate source mapping; these values are not actual SEC financial results. The Power BI folder is a design pack, not a validated Power BI report.
+
 A financial-data pipeline that pulls public company facts and economic data, turns them into a small SQL warehouse, and prepares the result for analysis in Power BI.
 
 I wanted this project to be more than another dashboard where most of the work is hidden inside Power Query or DAX. The dashboard is only the last part. The main part is getting data from different public sources, deciding which financial facts are actually comparable, keeping the source evidence, validating the result, and building an analytics layer that can be reused outside Power BI.
@@ -180,25 +190,21 @@ financial-analytics refresh --start-year 2020 --end-year 2026
 
 The default BLS request uses the public/unregistered API path, so no BLS API key is required.
 
-## Testing
+## Local testing and reproducible portfolio visuals
+
+Install development dependencies using `pip install -e ".[dev]"`, then run:
 
 ```bash
-pytest
+python -m pytest -q
+python -m ruff check src tests scripts
+python scripts/build_portfolio_preview.py --verify
 ```
 
-Current local result:
+The preview verifier reruns the real offline Python + SQL pipeline and checks the committed SVG charts and [manifest](examples/preview_manifest.json) against actual synthetic results. To intentionally regenerate the preview files after modifying demo logic, use `python scripts/build_portfolio_preview.py --write` and review the new assets.
 
-```text
-6 passed
-```
+No GitHub Actions, paid CI runner, cloud account or billing method is required. See [local testing instructions](docs/local-testing.md). The initial local validation passed **22 tests** and reproduced all four published preview assets; results are environment-specific rather than a permanent claim about future commits.
 
-The tests cover SEC annual-fact selection, concept priority, BLS transformation, data-quality rules, and the complete offline pipeline through the warehouse and Power BI exports.
-
-Static checks:
-
-```bash
-ruff check src tests
-```
+The additional regressions cover SEC comparative filings, invalid BLS month codes, non-finite numeric values, pre-load warehouse protection, repeatability and missing-year YoY calculations.
 
 ## Engineering decisions
 
@@ -210,6 +216,8 @@ ruff check src tests
 - Treat CPI/unemployment as context, not proof of causation.
 
 ## Current limitations
+
+For the current annual model, the `fiscal_year` key uses the **calendar year of the fact's period-end date**, which may differ from an issuer's formal fiscal-year label. Consult [financial reporting caveats](docs/financial-reporting-caveats.md) before comparing real issuers.
 
 - Annual 10-K analysis only; no 10-Q model yet.
 - The canonical financial metric set is intentionally small.

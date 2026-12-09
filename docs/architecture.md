@@ -37,3 +37,7 @@ SQLite is the default warehouse because it keeps the project runnable with no se
 ### BI
 
 The pipeline exports clean CSV tables under `output/powerbi/`. This makes the Power BI layer reproducible and keeps dashboard logic separate from source ingestion.
+
+## Verified processing boundary
+
+Annual SEC and monthly BLS records are normalized before SQLite persistence. Data-quality reports are emitted **before the fact-table replacement step**; any structural `FAIL` stops the run. The synthetic offline demo builds the source payloads locally without calling SEC/BLS and exports the same SQL views used to generate the [portfolio visuals](case-study.md).

@@ -31,6 +31,11 @@ def transform_bls_response(
             except (TypeError, ValueError):
                 continue
 
+            # BLS M13 is an annual average; M00 / M14 and similar values
+            # are not valid calendar months in the monthly fact table.
+            if not 1 <= month <= 12:
+                continue
+
             rows.append(
                 {
                     "series_key": definition.series_key,

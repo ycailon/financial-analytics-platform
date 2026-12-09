@@ -1,0 +1,23 @@
+{
+  "data_classification": "synthetic_offline_demo",
+  "financial_fact_rows": 240,
+  "macro_fact_rows": 120,
+  "company_year_rows": 30,
+  "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "quality_checks": {
+    "PASS": 22,
+    "WARN": 0,
+    "FAIL": 0
+  },
+  "charts": [
+    "revenue",
+    "profit",
+    "quality"
+  ]
+}

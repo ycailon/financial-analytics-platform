@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 420" role="img" aria-labelledby="title desc">
+<title id="title">Synthetic profit margin comparison</title>
+<desc id="desc">Demo net income divided by demo revenue for each fictional financial series, 2025.</desc>
+<rect width="940" height="420" rx="24" fill="#101b2a"/>
+<text x="38" y="48" font-size="25" font-family="Arial,sans-serif" fill="#f3f7fa" font-weight="700">Synthetic profit margin comparison</text>
+<text x="38" y="78" font-size="14" font-family="Arial,sans-serif" fill="#ffdc97">SYNTHETIC DATA · NOT ACTUAL COMPANY RESULTS</text>
+<text x="56.0" y="139.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">AAPL</text>
+<rect x="153" y="120" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="120" width="374.4" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="139.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">14.4%</text>
+<text x="56.0" y="180.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">AMZN</text>
+<rect x="153" y="161" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="161" width="405.6" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="180.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">15.6%</text>
+<text x="56.0" y="221.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">GOOGL</text>
+<rect x="153" y="202" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="202" width="395.2" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="221.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">15.2%</text>
+<text x="56.0" y="262.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">META</text>
+<rect x="153" y="243" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="243" width="416.0" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="262.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">16.0%</text>
+<text x="56.0" y="303.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">MSFT</text>
+<rect x="153" y="284" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="284" width="384.8" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="303.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">14.8%</text>
+<text x="56.0" y="344.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#d2dee9">NVDA</text>
+<rect x="153" y="325" width="520" height="24" rx="6" fill="#2a3f4e"/>
+<rect x="153" y="325" width="426.4" height="24" rx="6" fill="#70d8d3"/>
+<text x="700.0" y="344.0" font-size="14" font-family="Arial,sans-serif" text-anchor="start" fill="#f3f7fa">16.4%</text>
+<text x="38" y="391" font-size="13" font-family="Arial,sans-serif" fill="#9fb2c3">Generated from the reproducible Python + SQL offline demo</text>
+</svg>

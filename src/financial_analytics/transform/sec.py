@@ -35,13 +35,18 @@ def _candidate_records(
         concept_payload = facts.get(concept, {})
         records = concept_payload.get("units", {}).get(metric.unit, [])
         for record in records:
-            fiscal_year = record.get("fy")
-            if not isinstance(fiscal_year, int) or not start_year <= fiscal_year <= end_year:
+            # SEC `fy` describes the filing context; comparative values in a later
+            # 10-K may legitimately refer to an earlier reporting period.
+            # This portfolio's annual key is the calendar year of period_end.
+            if not isinstance(record.get("fy"), int):
                 continue
             if record.get("form") not in ANNUAL_FORMS:
                 continue
-            period_end = record.get("end")
-            if not period_end or str(period_end)[:4] != str(fiscal_year):
+            try:
+                period_year = date.fromisoformat(str(record["end"])).year
+            except (KeyError, TypeError, ValueError):
+                continue
+            if not start_year <= period_year <= end_year:
                 continue
             if record.get("fp") not in {"FY", None}:
                 continue
@@ -53,6 +58,7 @@ def _candidate_records(
                     **record,
                     "source_concept": concept,
                     "concept_priority": priority,
+                    "report_year": period_year,
                 }
             )
 
@@ -76,16 +82,16 @@ def transform_company_facts(
         frame = pd.DataFrame(candidates)
         frame["filed_sort"] = pd.to_datetime(frame["filed"], errors="coerce")
         frame = frame.sort_values(
-            ["fy", "concept_priority", "filed_sort"],
+            ["report_year", "concept_priority", "filed_sort"],
             ascending=[True, True, False],
         )
-        selected = frame.drop_duplicates(subset=["fy"], keep="first")
+        selected = frame.drop_duplicates(subset=["report_year"], keep="first")
 
         for item in selected.to_dict(orient="records"):
             rows.append(
                 {
                     "company_key": company.company_key,
-                    "fiscal_year": int(item["fy"]),
+                    "fiscal_year": int(item["report_year"]),
                     "period_start": item.get("start"),
                     "period_end": item.get("end"),
                     "metric_key": metric.metric_key,
@@ -98,15 +104,7 @@ def transform_company_facts(
             )
 
     columns = [
-        "company_key",
-        "fiscal_year",
-        "period_start",
-        "period_end",
-        "metric_key",
-        "value",
-        "form",
-        "filed_date",
-        "accession_number",
-        "source_concept",
+        "company_key", "fiscal_year", "period_start", "period_end", "metric_key",
+        "value", "form", "filed_date", "accession_number", "source_concept",
     ]
     return pd.DataFrame(rows, columns=columns)
