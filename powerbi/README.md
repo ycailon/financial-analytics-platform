@@ -29,3 +29,11 @@ financial-analytics refresh --start-year 2020 --end-year 2026
 9. Save as a Power BI Project (`.pbip`) if you want the semantic model/report definitions under source control.
 
 The repo keeps this design pack separate instead of pretending a hand-written PBIP has been validated by Power BI Desktop.
+
+## What is (and is not) demonstrated
+
+The [synthetic revenue chart](../docs/assets/revenue-trend-synthetic.svg), [profitability chart](../docs/assets/profitability-comparison-synthetic.svg), and [quality summary](../docs/assets/data-quality-synthetic.svg) were generated from the offline Python/SQL pipeline. They are **not Power BI Desktop screenshots**.
+
+The DAX measures and relationships are proposals that have **not yet been validated in Power BI Desktop**. Before using them in a real project, inspect data types, filter context, duplicate dates, date relationships, fiscal-year semantics, missing periods and reconciliation back to SQL results. A validated PBIX/PBIP is not included.
+
+For an independent offline check, follow [local testing](../docs/local-testing.md). No Power BI license is necessary to run the pipeline or view the committed SVGs.

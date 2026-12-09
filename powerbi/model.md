@@ -28,3 +28,9 @@ Mark `dim_date[date]` as the date table.
 ## Types
 
 Set financial values to Decimal Number or Fixed Decimal depending on reporting preference. Keep raw USD values unscaled in the model and use display units in visuals rather than modifying source values.
+
+## Fiscal calendar and reconciliation caution
+
+The SQL portfolio model uses the calendar year of the SEC fact's period end as its annual key, not necessarily an issuer's official fiscal-year label. Verify the issuer reporting calendar and any date-table join before applying year-over-year measures.
+
+The sample DAX calculations are **draft expressions**. They may require filter-context and fiscal-year adjustment after a Power BI Desktop model is built. Compare each visual against the warehouse's `mart_company_yearly` and `mart_macro_monthly` outputs; do not treat generated SVGs as proof that Power BI was tested.
