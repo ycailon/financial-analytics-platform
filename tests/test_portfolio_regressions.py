@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 
 from financial_analytics.config import Company, MacroSeries, MetricDefinition
-from financial_analytics.demo import make_demo_bls_payload, make_demo_sec_payload
+from financial_analytics.demo import make_demo_bls_payload
 from financial_analytics.pipeline import build_from_payloads, run_demo
 from financial_analytics.quality import financial_quality_report, macro_quality_report
 from financial_analytics.transform.bls import transform_bls_response
